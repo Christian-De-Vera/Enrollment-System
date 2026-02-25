@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISPSC College - Online Enrollment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .college-logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 8px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-width: 150px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-reset {
+            background: #ecf0f1;
+            color: #333;
+            min-width: 150px;
+        }
+
+        .btn-reset:hover {
+            background: #bdc3c7;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .contact-info {
+            color: #666;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .contact-info strong {
+            color: #333;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid #c3e6cb;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px 15px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .college-logo {
+                font-size: 24px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="college-logo">🎓 ISPSC</div>
+            <h1>Online Student Enrollment</h1>
+            <p>Welcome to ISPSC College - Enroll Online Today</p>
+        </header>
+
+        <div class="main-content">
+            <div class="success-message" id="successMessage">
+                ✓ Your enrollment has been submitted successfully! We will contact you shortly.
+            </div>
+
+            <form id="enrollmentForm">
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Personal Information</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <span class="error-message">First name is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <span class="error-message">Last name is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                            <span class="error-message">Date of birth is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender <span class="required">*</span></label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message">Please select a gender</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="address">Address <span class="required">*</span></label>
+                            <textarea id="address" name="address" required></textarea>
+                            <span class="error-message">Address is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" required>
+                            <span class="error-message">City is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State/Province <span class="required">*</span></label>
+                            <input type="text" id="state" name="state" required>
+                            <span class="error-message">State/Province is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zipcode">Zip Code <span class="required">*</span></label>
+                            <input type="text" id="zipcode" name="zipcode" required>
+                            <span class="error-message">Zip code is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country <span class="required">*</span></label>
+                            <input type="text" id="country" name="country" required>
+                            <span class="error-message">Country is required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Contact Information</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message">Valid email is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                            <span class="error-message">Valid phone number is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="alternatePhone">Alternate Phone Number</label>
+                            <input type="tel" id="alternatePhone" name="alternatePhone">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Academic Information</h2>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="campus">Select Campus <span class="required">*</span></label>
+                            <select id="campus" name="campus" required>
+                                <option value="">Choose a Campus</option>
+                                <option value="santa_maria">Santa Maria Campus</option>
+                                <option value="santiago">Santiago Campus</option>
+                                <option value="narvacan">Narvacan Campus</option>
+                                <option value="tagudin">Tagudin Campus</option>
+                                <option value="candon_city">Candon City Campus</option>
+                                <option value="cervantes">Cervantes Campus</option>
+                            </select>
+                            <span class="error-message">Please select a campus</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="program">Select Program <span class="required">*</span></label>
+                            <select id="program" name="program" required>
+                                <option value="">Choose a Program</option>
+                                <optgroup label="UNDERGRADUATE PROGRAMS">
+                                    <option value="ba_english">Bachelor of Arts in English Language</option>
+                                    <option value="ba_political_science">Bachelor of Arts in Political Science</option>
+                                    <option value="bs_computer_science">Bachelor of Science in Computer Science</option>
+                                    <option value="bs_midwifery">Bachelor of Science in Midwifery</option>
+                                    <option value="bs_business_admin">Bachelor of Science in Business Administration</option>
+                                    <option value="bs_office_admin">Bachelor of Science in Office Administration</option>
+                                    <option value="bs_secondary_education">Bachelor of Secondary Education</option>
+                                    <option value="bs_elementary_education">Bachelor of Elementary Education</option>
+                                    <option value="bs_culture_arts_education">Bachelor of Culture and Arts Education</option>
+                                    <option value="bs_physical_education">Bachelor of Physical Education</option>
+                                    <option value="bs_criminology">Bachelor of Science in Criminology</option>
+                                </optgroup>
+                            </select>
+                            <span class="error-message">Please select a program</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="startSemester">Preferred Start Semester <span class="required">*</span></label>
+                            <select id="startSemester" name="startSemester" required>
+                                <option value="">Select Semester</option>
+                                <option value="1st_semester_2026_2027">1st Semester 2026-2027</option>
+                                <option value="2nd_semester_2026_2027">2nd Semester 2026-2027</option>
+                                <option value="summer_2027">Summer Session 2027</option>
+                            </select>
+                            <span class="error-message">Please select a start semester</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="education">Current Education Level <span class="required">*</span></label>
+                            <select id="education" name="education" required>
+                                <option value="">Select Education Level</option>
+                                <optgroup label="BASIC EDUCATION">
+                                    <option value="elementary">Elementary Level</option>
+                                    <option value="secondary">Secondary Level</option>
+                                </optgroup>
+                                <optgroup label="TECHNICAL-VOCATIONAL">
+                                    <option value="technical_vocational">Technical-Vocational Certificate</option>
+                                </optgroup>
+                                <optgroup label="UNDERGRADUATE">
+                                    <option value="highschool">High School Diploma</option>
+                                    <option value="diploma">Diploma</option>
+                                </optgroup>
+                                <optgroup label="GRADUATE">
+                                    <option value="bachelor">Bachelor Degree</option>
+                                    <option value="masters">Master Degree</option>
+                                </optgroup>
+                            </select>
+                            <span class="error-message">Please select education level</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Additional Information</h2>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>How did you hear about us? <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="source" value="website">
+                                    Website
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="source" value="social_media">
+                                    Social Media
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="source" value="friend">
+                                    Friend/Family
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="source" value="advertisement">
+                                    Advertisement
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="source" value="other">
+                                    Other
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="basicInfo">Any Additional Information or Comments</label>
+                            <textarea id="basicInfo" name="basicInfo" placeholder="Tell us more about yourself..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="terms" name="terms" required>
+                                I agree to the <strong>Terms and Conditions</strong> and <strong>Privacy Policy</strong> <span class="required">*</span>
+                            </label>
+                            <span class="error-message">You must agree to the terms and conditions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn-submit">Submit Enrollment</button>
+                    <button type="reset" class="btn-reset">Clear Form</button>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <div class="college-logo">ISPSC College</div>
+            <p>Excellence in Education</p>
+            <div class="contact-info">
+                <p><strong>Email:</strong> ispsc_2705@yahoo.com</p>
+                <p><strong>Phone:</strong> 09353268386</p>
+                <p><strong>Campus:</strong> Candon City Campus</p>
+            </div>
+            <p style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 20px; color: #999;">
+                &copy; 2026 Ilocos Sur Polytechnic State College (ISPSC). All rights reserved.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Form validation and submission
+        const enrollmentForm = document.getElementById('enrollmentForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Phone number validation
+        function isValidPhone(phone) {
+            const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
+            return phoneRegex.test(phone.replace(/\s/g, ''));
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Age validation (at least 16 years old)
+        function isValidAge(dateOfBirth) {
+            const today = new Date();
+            const birthDate = new Date(dateOfBirth);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age >= 16;
+        }
+
+        // Form submission
+        enrollmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Clear previous error states
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+
+            let isValid = true;
+
+            // Validate all required fields
+            const requiredFields = [
+                'firstName', 'lastName', 'dateOfBirth', 'gender', 'address',
+                'city', 'state', 'zipcode', 'country', 'email', 'phone',
+                'campus', 'program', 'startSemester', 'education'
+            ];
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+
+                if (!value) {
+                    field.closest('.form-group').classList.add('error');
+                    isValid = false;
+                }
+            });
+
+            // Specific validation
+            const email = document.getElementById('email').value.trim();
+            if (email && !isValidEmail(email)) {
+                document.getElementById('email').closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+
+            const phone = document.getElementById('phone').value.trim();
+            if (phone && !isValidPhone(phone)) {
+                document.getElementById('phone').closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            if (dateOfBirth && !isValidAge(dateOfBirth)) {
+                document.getElementById('dateOfBirth').closest('.form-group').classList.add('error');
+                document.querySelector('label[for="dateOfBirth"] + input').nextElementSibling.textContent = 'You must be at least 16 years old';
+                isValid = false;
+            }
+
+            const alternatePhone = document.getElementById('alternatePhone').value.trim();
+            if (alternatePhone && !isValidPhone(alternatePhone)) {
+                document.getElementById('alternatePhone').closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+
+            // Check at least one source is selected
+            const sources = document.querySelectorAll('input[name="source"]:checked');
+            if (sources.length === 0) {
+                isValid = false;
+                alert('Please select at least one option for "How did you hear about us?"');
+            }
+
+            // Check terms agreement
+            const terms = document.getElementById('terms').checked;
+            if (!terms) {
+                document.getElementById('terms').closest('.form-group').classList.add('error');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Collect form data
+                const formData = new FormData(enrollmentForm);
+                const data = {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    dateOfBirth: formData.get('dateOfBirth'),
+                    gender: formData.get('gender'),
+                    address: formData.get('address'),
+                    city: formData.get('city'),
+                    state: formData.get('state'),
+                    zipcode: formData.get('zipcode'),
+                    country: formData.get('country'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    campus: formData.get('campus'),
+                    program: formData.get('program'),
+                    startSemester: formData.get('startSemester'),
+                    education: formData.get('education'
+                    ),
+                    sources: Array.from(sources).map(s => s.value),
+                    submittedAt: new Date().toLocaleString()
+                };
+
+                // Log the data (in a real application, this would be sent to a server)
+                console.log('Enrollment Data:', data);
+
+                // Show success message
+                successMessage.classList.add('show');
+                
+                // Reset form
+                enrollmentForm.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Real-time validation for phone numbers
+        document.getElementById('phone').addEventListener('blur', function() {
+            if (this.value && !isValidPhone(this.value)) {
+                this.closest('.form-group').classList.add('error');
+            } else {
+                this.closest('.form-group').classList.remove('error');
+            }
+        });
+
+        document.getElementById('alternatePhone').addEventListener('blur', function() {
+            if (this.value && !isValidPhone(this.value)) {
+                this.closest('.form-group').classList.add('error');
+            } else {
+                this.closest('.form-group').classList.remove('error');
+            }
+        });
+
+        // Email validation on blur
+        document.getElementById('email').addEventListener('blur', function() {
+            if (this.value && !isValidEmail(this.value)) {
+                this.closest('.form-group').classList.add('error');
+            } else {
+                this.closest('.form-group').classList.remove('error');
+            }
+        });
+    </script>
+</body>
+</html>
